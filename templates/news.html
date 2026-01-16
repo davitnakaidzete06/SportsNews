@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}News - SportsNews{% endblock %}
+
+{% block content %}
+<div class="news-header">
+    <h1>Latest News</h1>
+    <p>იხილეთ უახლესი ამბები</p>
+</div>
+
+
+
+<div class="container news-grid">
+    {% if posts %}
+        {% for post in posts %}
+        <article class="container news-grid-item">
+            <div class="item-badge">Latest</div>
+            <div class="item-content">
+                <span class="item-date">{{ post.date }}</span>
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.content|truncate(150) }}</p>
+                <div class="item-footer">
+                    <a href="{{ url_for('view_post', post_id=post.id) }}" class="read-more">
+                        Read Full Story &rarr;
+                    </a>
+                </div>   
+            </div>
+        </article>
+        {% endfor %}
+    {% else %}
+        <p>The newsroom is currently quiet. Check back later!</p>
+    {% endif %}
+</div>
+
+{% endblock %}

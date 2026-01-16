@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SportsNews{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <h1>Welcome to SportsNews</h1>
+    <p class="hero-subtitle">ოფიციალური სპორტის სიახლეების პლატფორმა</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('news') }}" class="btn btn-primary">უახლესი ინფორმაციები</a>
+        {% if 'user_id' not in session %}
+            <a href="{{ url_for('auth') }}" class="btn btn-outline">შემოგვიერთდით!</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="feature-grid">
+    <div class="feature-card">
+        <div class="feature-icon">📰</div>
+        <h3>Stay informed</h3>
+        <p>მიიღეთ უახლესი ნამდვილი ამბები რათა განივრცოთ სპორტული ხედვა
+        </p>
+        <a href="{{ url_for('news') }}">იხილეთ &rarr;</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure access</h3>
+        <p>თქვენი მონაცემები დაცულია მაქსიმალურად, პროფესიონალების მიერ</p>
+        <a href="{{ url_for('about') }}">ჩვენს შესახებ &rarr;</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🛠️</div>
+        <h3>Admin Tools</h3>
+        <p>პრივილეგირებულ მომხმარებელს საშუალება აქვს გამოაქვეყნოს ინფორმაცია</p>
+        {% if session.get('is_admin') %}
+            <a href="{{ url_for('admin') }}">გამოაქვეყნეთ ინფორმაცია &rarr;</a>
+        {% else %}
+            <span class="muted-text">ავტორიზებული მომხმარებლებისთვის</span>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

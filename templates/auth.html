@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - SportsNews{% endblock %}
+
+{% block content %}
+<div class="auth-center-container">
+    <div class="auth-portal-card" id="login-section">
+        <div class="auth-badge">JOIN COMMUNITY</div>
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Enter your Username and Password.</p>
+
+        <form action="{{ url_for('login') }}" method="POST" class="modern-form">
+            {{ login_form.hidden_tag() }}
+            <div class="form-input-group">
+                {{ login_form.username.label }}
+                {{ login_form.username(placeholder="Enter username") }}
+            </div>
+            <div class="form-input-group">
+                {{ login_form.password.label }}
+                {{ login_form.password(placeholder="Enter password") }}
+            </div>
+            <button type="submit" class="btn-glow">Sign In</button>
+        </form>
+
+        <div class="auth-switch">
+            <p>New to the page? <a href="#signup-section" onclick="toggleAuth()">Sign Up</a></p>
+        </div>
+    </div>
+
+    <div class="auth-portal-card signup-hidden" id="signup-section">
+        <div class="auth-badge accent">Join Community</div>
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Join the SportsNews network</p>
+
+        <form action="{{ url_for('signup') }}" method="POST" class="modern-form">
+            {{ signup_form.hidden_tag() }}
+            <div class="form-input-group">
+                {{ signup_form.username.label }}
+                {{ signup_form.username(placeholder="Choose username") }}
+                {% for error in signup_form.username.errors %}
+                    <span class="error-text">{{ error }}</span>
+                {% endfor %}
+            </div>
+            <div class="form-input-group">
+                {{ signup_form.password.label }}
+                {{ signup_form.password(placeholder="Create password") }}
+            </div>
+            <div class="form-input-group">
+                {{ signup_form.confirm_password.label }}
+                {{ signup_form.confirm_password(placeholder="Repeat password") }}
+            </div>
+            <button type="submit" class="btn-glow btn-alt">Sign Up</button>
+        </form>
+
+        <div class="auth-switch">
+            <p>Already a member? <a href="#login-section" onclick="toggleAuth()">Log In</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAuth() {
+        document.getElementById('login-section').classList.toggle('signup-hidden');
+        document.getElementById('signup-section').classList.toggle('signup-hidden');
+    }
+</script>
+{% endblock %}

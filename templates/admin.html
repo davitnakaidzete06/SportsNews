@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+    <h1>Admin Panel</h1>
+    
+    <div class="auth-box" style="margin-bottom: 30px;">
+        <h3>Create New Post</h3>
+        <form method="POST" action="{{ url_for('create_post') }}">
+            {{ form.hidden_tag() }}
+
+            <label>{{ form.title.label }}</label>
+            {{ form.title(style="width: 100%;") }}
+
+            <label>{{ form.content.label }}</label>
+            {{ form.content(rows=5, style="width: 100%;") }}
+
+            {{ form.submit() }}
+        </form>
+    </div>
+
+    <h3>Existing Posts</h3>
+    <table border="1" cellpadding="10" style="width: 100%; border-collapse: collapse;">
+        <tbody>
+            {% for post in posts %}
+            <tr>
+                <td>{{ post.id }}</td>
+                <td>{{ post.title }}</td>
+                <td>{{ post.date }}</td>
+                <td>
+                    <form action="{{ url_for('delete_post', post_id=post.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" style="background-color: #dc3545; padding: 5px 10px;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">No posts available.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

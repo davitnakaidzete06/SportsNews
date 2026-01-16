@@ -1,0 +1,6 @@
+Flask
+Werkzeug
+Flask-WTF
+WTForms
+Flask-SQLAlchemy
+gunicorn
